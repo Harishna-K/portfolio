@@ -101,11 +101,11 @@ function Footer() {
           <SocialMediaIcon href={Bio.github} target="display"><GitHub /></SocialMediaIcon>
           <SocialMediaIcon href={Bio.LinkedIn} target="display"><LinkedInIcon /></SocialMediaIcon>
           <SocialMediaIcon href={`mailto:${Bio.email}`} target="display"><EmailIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={`https://wa.me/${Bio.whatsapp}`} target="display"><WhatsAppIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={`https://wa.me/91${Bio.phone}`} target="_blank" rel="noreferrer"><WhatsAppIcon /></SocialMediaIcon>
           
         </SocialMediaIcons>
         <Copyright>
-          &copy; 2025 Harishna K. All rights reserved.
+          &copy; {new Date().getFullYear()} Harishna K. All rights reserved.
         </Copyright>
 
       </FooterWrapper>

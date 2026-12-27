@@ -28,12 +28,18 @@ const HeroSection = () => {
                             </Span>
                         </TextLoop>
                         <SubTitle>{Bio.description}</SubTitle>
-                        <ResumeButton href={Bio.resume} target='display'>Check Resume</ResumeButton>
+                        <ResumeButton
+                            href={Bio.resume}
+                            download="Harishna-K-Resume.pdf"
+                            type="application/pdf"
+                        >
+                            Download Resume
+                        </ResumeButton>
                     </HeroLeftContainer>
 
                     <HeroRightContainer id="Right">
 
-                        <Img src={HeroImg} alt="myimage-image" />
+                        <Img src={HeroImg} alt={`${Bio.name} portrait`} />
                     </HeroRightContainer>
                 </HeroInnerContainer>
 

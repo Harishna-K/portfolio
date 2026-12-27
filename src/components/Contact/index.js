@@ -1,8 +1,9 @@
 import React from 'react'
 import styled from 'styled-components'
-import { useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { Snackbar } from '@mui/material';
+import Alert from '@mui/material/Alert';
+import Snackbar from '@mui/material/Snackbar';
+import { Bio } from '../../data/constants';
 
 const Container = styled.div`
 display: flex;
@@ -68,11 +69,12 @@ const ContactForm = styled.form`
   gap: 12px;
 `
 
-const ContactTitle = styled.div`
+const ContactTitle = styled.h3`
   font-size: 24px;
   margin-bottom: 6px;
   font-weight: 600;
   color: ${({ theme }) => theme.text_primary};
+  margin-top: 0;
 `
 
 const ContactInput = styled.input`
@@ -103,64 +105,121 @@ const ContactInputMessage = styled.textarea`
   }
 `
 
-const ContactButton = styled.input`
+const SubmitButton = styled.button`
   width: 100%;
-  text-decoration: none;
-  text-align: center;
-  background: hsla(271, 100%, 50%, 1);
-  background: linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -moz-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -webkit-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
   padding: 13px 16px;
   margin-top: 2px;
-  border-radius: 12px;
   border: none;
-  color: ${({ theme }) => theme.text_primary};
+  border-radius: 12px;
+  background: linear-gradient(225deg, #8000ff 0%, #d000ff 100%);
+  color: ${({ theme }) => theme.white};
   font-size: 18px;
   font-weight: 600;
-`
+  cursor: pointer;
+  transition: filter 180ms ease, opacity 180ms ease;
 
-
-
-const Contact = () => {
-
-  //hooks
-  const [open, setOpen] = React.useState(false);
-  const form = useRef();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    emailjs.sendForm('service_7etmkel', 'template_gai3i2b', form.current, 'oo4F3U-0RCPwS9LCJ')
-      .then((result) => {
-        setOpen(true);
-        form.current.reset();
-      }, (error) => {
-        console.log(error.text);
-      });
+  &:hover:not(:disabled) {
+    filter: brightness(1.12);
   }
 
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+`
 
+const Contact = () => {
+  const [isSending, setIsSending] = React.useState(false);
+  const [notification, setNotification] = React.useState({
+    open: false,
+    severity: 'success',
+    message: '',
+  });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setIsSending(true);
+
+    try {
+      await emailjs.sendForm(
+        'service_7etmkel',
+        'template_gai3i2b',
+        form,
+        'oo4F3U-0RCPwS9LCJ'
+      );
+      form.reset();
+      setNotification({
+        open: true,
+        severity: 'success',
+        message: 'Your message was sent successfully. Thank you for reaching out!',
+      });
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setNotification({
+        open: true,
+        severity: 'error',
+        message: `Message could not be sent. Please email ${Bio.email} directly.`,
+      });
+    } finally {
+      setIsSending(false);
+    }
+  }
 
   return (
     <Container>
       <Wrapper>
         <Title>Contact</Title>
         <Desc>Feel free to reach out to me for any questions or opportunities!</Desc>
-        <ContactForm ref={form} onSubmit={handleSubmit}>
+        <ContactForm onSubmit={handleSubmit}>
           <ContactTitle>Email Me 🚀</ContactTitle>
-          <ContactInput placeholder="Your Email" name="from_email" />
-          <ContactInput placeholder="Your Name" name="from_name" />
-          <ContactInput placeholder="Subject" name="subject" />
-          <ContactInputMessage placeholder="Message" rows="4" name="message" />
-          <ContactButton type="submit" value="Send" />
+          <ContactInput
+            type="email"
+            placeholder="Your Email"
+            aria-label="Your email"
+            autoComplete="email"
+            name="from_email"
+            required
+          />
+          <ContactInput
+            type="text"
+            placeholder="Your Name"
+            aria-label="Your name"
+            autoComplete="name"
+            name="from_name"
+            required
+          />
+          <ContactInput
+            type="text"
+            placeholder="Subject"
+            aria-label="Subject"
+            name="subject"
+            required
+          />
+          <ContactInputMessage
+            placeholder="Message"
+            aria-label="Message"
+            rows="4"
+            name="message"
+            required
+          />
+          <SubmitButton type="submit" disabled={isSending} aria-busy={isSending}>
+            {isSending ? 'Sending…' : 'Send message'}
+          </SubmitButton>
         </ContactForm>
         <Snackbar
-          open={open}
+          open={notification.open}
           autoHideDuration={6000}
-          onClose={()=>setOpen(false)}
-          message="Email sent successfully!"
-          severity="success"
-        />
+          onClose={() => setNotification((current) => ({ ...current, open: false }))}
+        >
+          <Alert
+            severity={notification.severity}
+            variant="filled"
+            onClose={() => setNotification((current) => ({ ...current, open: false }))}
+          >
+            {notification.message}
+          </Alert>
+        </Snackbar>
       </Wrapper>
     </Container>
   )

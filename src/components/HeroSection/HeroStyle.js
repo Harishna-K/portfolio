@@ -166,37 +166,41 @@ export const SubTitle = styled.div`
 `;
 
 export const ResumeButton = styled.a`
-    -webkit-appearance: button;
-    -moz-appearance: button;
-    appearance: button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     text-decoration: none;
-    width: 95%;
-    max-width: 300px;
+    width: fit-content;
+    min-width: 220px;
+    max-width: 100%;
     text-align: center;
-    padding: 16px 0;
+    padding: 16px 24px;
     color:${({ theme }) => theme.white};
-    border-radius: 20px;
+    border-radius: 16px;
     cursor: pointer;
     font-size: 20px;
     font-weight: 600;
-    transition: all 0.2s ease-in-out !important;
-    background: hsla(271, 100%, 50%, 1);
+    white-space: nowrap;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     background: linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    background: -moz-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    background: -webkit-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-    box-shadow:  20px 20px 60px #1F2634,
-    -20px -20px 60px #1F2634;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
     &:hover {
-        transform: scale(1.05);
-    transition: all 0.4s ease-in-out;
-    box-shadow:  20px 20px 60px #1F2634,
-    filter: brightness(1);
-    }    
-    
-    
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+    }
+
+    &:focus-visible {
+        outline: 3px solid ${({ theme }) => theme.text_primary};
+        outline-offset: 3px;
+    }
+
     @media (max-width: 640px) {
-        padding: 12px 0;
+        min-width: 200px;
+        padding: 12px 20px;
         font-size: 18px;
-    } 
+    }
 
 `;

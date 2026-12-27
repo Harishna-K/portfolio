@@ -1,186 +1,138 @@
 import React from 'react'
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 
-const Document = styled.img`
-    display: none;
-    height: 70px;
-    width: fit-content;
-    background-color: #000;
-    border-radius: 10px;
-    &:hover{
-        cursor: pointer;
-        opacity: 0.8;
+const enter = keyframes`
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 `
 
-const Description = styled.div`
+const Card = styled.article`
     width: 100%;
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    margin-bottom: 10px;
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-const Span = styled.span`
-overflow: hidden;
-display: -webkit-box;
-max-width: 100%;
--webkit-line-clamp: 4;
--webkit-box-orient: vertical;
-text-overflow: ellipsis;
-`
-
-const Card = styled.div`
-    width: 650px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-    padding: 12px 16px;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
+    height: 100%;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 30px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    transition: all 0.3s ease-in-out;
-    &:hover{
-        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+    gap: 20px;
+    border: 1px solid ${({ theme }) => `${theme.primary}66`};
+    border-radius: 20px;
+    background: ${({ theme }) => theme.card};
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    animation: ${enter} 550ms ease-out both;
+    animation-delay: ${({ $index }) => `${$index * 120}ms`};
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+
+    &:hover {
         transform: translateY(-5px);
-    }
-    @media only screen and (max-width: 768px){
-        padding: 10px;
-        gap: 8px;
-        width: 300px;
+        border-color: ${({ theme }) => theme.primary};
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
     }
 
-    &:hover ${Document}{
-        display: flex;
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
     }
-
-    &:hover ${Span}{
-        overflow: visible;
-        -webkit-line-clamp: unset;
-
-    }
-
-    border: 0.1px solid #306EE8;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
 `
 
-const Top = styled.div`
-    width: 100%;
+const Header = styled.header`
     display: flex;
-    gap: 12px
+    flex-direction: column;
+    gap: 6px;
 `
 
-const Image = styled.img`
-    height: 50px;
-    background-color: #000;
-    border-radius: 10px;
-    margin-top: 4px;
-    @media only screen and (max-width: 768px){
-        height: 40px;
-    }
-`
-
-const Body = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column; 
-`
-
-
-const Role = styled.div`
-    font-size: 18px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 14px;
-    }
+const Role = styled.h3`
+    margin: 0;
+    color: ${({ theme }) => theme.text_primary};
+    font-size: clamp(20px, 2.2vw, 24px);
+    line-height: 1.3;
 `
 
 const Company = styled.div`
-    font-size: 14px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
+    color: ${({ theme }) => theme.primary};
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
 `
 
 const Date = styled.div`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
+    color: ${({ theme }) => theme.text_secondary};
+    font-size: 13px;
+    line-height: 1.5;
+`
+
+const Highlights = styled.ul`
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    color: ${({ theme }) => theme.text_primary};
+    font-size: 14px;
+    line-height: 1.65;
+    list-style: none;
+`
+
+const Highlight = styled.li`
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+
+    &::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: ${({ theme }) => theme.primary};
+        box-shadow: 0 0 10px ${({ theme }) => `${theme.primary}99`};
     }
 `
 
-
 const Skills = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px;
-    margin-top: -10px;
-`
-
-const ItemWrapper = styled.div`
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: auto;
 `
 
-const Skill = styled.div`
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
+const Skill = styled.span`
+    padding: 5px 10px;
+    border: 1px solid ${({ theme }) => `${theme.primary}66`};
+    border-radius: 999px;
+    color: ${({ theme }) => theme.text_primary};
+    background: ${({ theme }) => `${theme.primary}14`};
+    font-size: 12px;
+    line-height: 1.3;
 `
 
-
-
-const ExperienceCard = ({ experience }) => {
-    return (
-        <Card>
-            <Top>
-                <Image src={experience.img} />
-                <Body>
-                    <Role>{experience.role}</Role>
-                    <Company>{experience.company}</Company>
-                    <Date>{experience.date}</Date>
-                </Body>
-            </Top>
-            <Description>
-                {experience?.desc &&
-                    <Span>{experience?.desc}</Span>
-
-                }
-                {experience?.skills &&
-                    <>
-                        <br />
-                        <Skills>
-                            <b>Skills:</b>
-                            <ItemWrapper>
-                                {experience?.skills?.map((skill, index) => (
-                                    <Skill>• {skill}</Skill>
-                                ))}
-                            </ItemWrapper>
-                        </Skills>
-                    </>
-                }
-            </Description>
-            {experience.doc &&
-                <a href={experience.doc} target="new">
-                    <Document src={experience.doc} />
-                </a>
-            }
-        </Card>
-    )
-}
+const ExperienceCard = ({ experience, index }) => (
+    <Card $index={index}>
+        <Header>
+            <Role>{experience.role}</Role>
+            <Company>{experience.company}</Company>
+            <Date>{experience.date}</Date>
+        </Header>
+        <Highlights>
+            {experience.highlights.map((highlight) => (
+                <Highlight key={highlight}>{highlight}</Highlight>
+            ))}
+        </Highlights>
+        <Skills aria-label="Technologies used">
+            {experience.skills.map((skill) => (
+                <Skill key={skill}>{skill}</Skill>
+            ))}
+        </Skills>
+    </Card>
+)
 
 export default ExperienceCard
